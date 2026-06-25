@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volz KeyGen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- DASHBOARD (LANGSUNG TAMPIL) -->
+        <div id="dashboardPage" class="page active">
+            <nav class="navbar">
+                <div class="nav-brand">🔐 VOLZ KEYGEN</div>
+                <div class="nav-right">
+                    <span id="userDisplay">VolzKyzox</span>
+                </div>
+            </nav>
+
+            <div class="container">
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Keys</span>
+                        <span class="stat-value" id="totalKeys">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Active</span>
+                        <span class="stat-value" id="activeKeys">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Banned</span>
+                        <span class="stat-value" id="bannedKeys">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Used</span>
+                        <span class="stat-value" id="usedKeys">0</span>
+                    </div>
+                </div>
+
+                <!-- Create Key -->
+                <div class="card">
+                    <h3>✦ Buat Key Baru</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipe Key</label>
+                            <select id="keyType">
+                                <option value="permanent">Permanent</option>
+                                <option value="expired">Terbatas (Hari)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="daysGroup" style="display:none;">
+                            <label>Hari berlaku</label>
+                            <input type="number" id="daysValid" value="7" min="1" max="365">
+                        </div>
+                        <button id="createKeyBtn" class="btn-primary">Generate Key</button>
+                    </div>
+                    <div id="newKeyDisplay" class="key-display" style="display:none;">
+                        <span>✅ Key berhasil dibuat:</span>
+                        <code id="newKeyCode"></code>
+                        <button id="copyKeyBtn" class="btn-copy">Copy</button>
+                    </div>
+                </div>
+
+                <!-- Key List -->
+                <div class="card">
+                    <h3>📋 Daftar Key</h3>
+                    <div class="table-wrap">
+                        <table id="keyTable">
+                            <thead>
+                                <tr>
+                                    <th>Key</th>
+                                    <th>Tipe</th>
+                                    <th>Expired</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="keyTableBody">
+                                <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
